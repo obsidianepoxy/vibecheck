@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vibecheck</title>
+<meta name="description" content="Point it at a git repo. It counts commits, stale branches, TODOs and tests, then tells you how it really feels. Rust, no dependencies." />
+<meta name="theme-color" content="#0b0b0c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%23d4ff3f' stroke-width='2'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23d4ff3f'/%3E%3C/svg%3E" />
+<style>
+  :root { --bg:#0b0b0c; --ink:#f3f2ed; --muted:#8b8b86; --line:#1d1d21; --line2:#2b2b31; --accent:#d4ff3f;
+          --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+          --pad: clamp(18px, 5vw, 64px); }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--mono); line-height:1.55; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px var(--pad) 70px; }
+  .kick { color: var(--accent); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 10px; }
+  h1 { margin: 0 0 10px; font-size: clamp(2.2rem, 8vw, 4.6rem); letter-spacing: -.04em; line-height: .95; }
+  .blurb { color: var(--muted); font-size: clamp(14px, 1.6vw, 17px); max-width: 56ch; margin: 0 0 26px; }
+  pre { background:#101012; border:1px solid var(--line2); padding:16px 18px; overflow-x:auto;
+        font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+  pre b { color: var(--accent); font-weight: 400; }
+  .stickers { display:flex; flex-wrap:wrap; gap:6px; margin: 26px 0 8px; }
+  .b88 { display:inline-flex; align-items:center; justify-content:center; width:88px; height:31px;
+         font-size: 9px; letter-spacing: .04em; text-align:center; line-height: 1.05; padding: 2px 4px;
+         border: 2px solid #000; box-shadow: 1px 1px 0 #000; image-rendering: pixelated; }
+  .counter { display:flex; align-items:center; gap:10px; margin: 18px 0 0; font-size: 11px;
+             letter-spacing: .12em; text-transform: uppercase; color: var(--muted); flex-wrap: wrap; }
+  .odo { display:flex; gap:2px; }
+  .odo span { display:inline-block; width: 22px; height: 30px; line-height: 30px; text-align:center;
+              background:#000; color: var(--accent); border:1px solid var(--line2); font-size: 17px; }
+  a { color: var(--accent); }
+  footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line);
+           display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+           font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  footer a { text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kick">a repo health check with a tone problem</p>
+  <h1>vibecheck</h1>
+  <p class="blurb">Point it at a git repo. It counts commits, stale branches, TODOs and tests, then tells you how it really feels. Rust, no dependencies.</p>
+
+  <pre><b>cargo install --git https://github.com/obsidianepoxy/vibecheck
+vibecheck .</b></pre>
+
+  <div class="stickers">
+      <span class="b88" style="background:#1b1a17;color:#d4ff3f">Y2K COMPLIANT</span>
+      <span class="b88" style="background:#1b1a17;color:#ffffff">BEST VIEWED AT 800x600</span>
+      <span class="b88" style="background:#000080;color:#ffffff">MADE WITH NOTEPAD</span>
+      <span class="b88" style="background:#7a1b1b;color:#ffffff">NO FRAMES</span>
+      <span class="b88" style="background:#2a5a1b;color:#ffffff">HTML 3.2</span>
+      <span class="b88" style="background:#1b1a17;color:#ffb000">POWERED BY C</span>
+  </div>
+
+  <div class="counter">
+    <span>you are visitor</span>
+    <span class="odo" id="odo" aria-label="visitor counter"></span>
+    <span>since 14/03/1998</span>
+  </div>
+
+  <footer>
+    <a href="https://github.com/obsidianepoxy/vibecheck" target="_blank" rel="noopener">source &rarr;</a>
+    <a href="https://obsidianepoxy.github.io/" target="_blank" rel="noopener">obsidianepoxy.github.io</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var odo = document.getElementById('odo');
+  if (!odo) return;
+  var n = 42;
+  try {
+    var seen = parseInt(localStorage.getItem('visits') || '0', 10) + 1;
+    localStorage.setItem('visits', String(seen));
+    n = 42 + seen;
+  } catch (e) {}
+  var s = String(n).padStart(6, '0');
+  for (var i = 0; i < s.length; i++) {
+    var d = document.createElement('span');
+    d.textContent = s[i];
+    odo.appendChild(d);
+  }
+})();
+</script>
+</body>
+</html>
