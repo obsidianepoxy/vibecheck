@@ -2,7 +2,6 @@
 
 A repo health check that talks like the timeline.
 
-**Site:** https://obsidianepoxy.github.io/vibecheck/
 
 Point it at a git repo. It reads the history, counts the smells, and gives you a verdict.
 
